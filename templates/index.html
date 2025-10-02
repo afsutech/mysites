@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Records</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #007BFF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        form input, form button {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        form input:focus {
+            outline: none;
+            border-color: #007BFF;
+        }
+        form button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        form button:hover {
+            background: #0056b3;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+        .search-bar input {
+            width: 200px;
+        }
+        .search-bar button {
+            margin-left: 5px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 25px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        a.action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+        a.edit {
+            background: #28a745;
+        }
+        a.edit:hover {
+            background: #218838;
+        }
+        a.delete {
+            background: #dc3545;
+        }
+        a.delete:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>🌐 Website Manager</h2>
+    </header>
+    <div class="container">
+        <h3>Add a New Site</h3>
+        <form method="POST">
+            <input type="hidden" name="add" value="1">
+            <input type="text" name="site_name" placeholder="Site Name" required>
+            <input type="url" name="site_link" placeholder="Site Link" required>
+            <button type="submit">➕ Add Site</button>
+        </form>
+
+        <div class="search-bar">
+            <form method="GET" action="/">
+                <input type="text" name="search" placeholder="🔍 Search by name" value="{{ search_query }}">
+                <button type="submit">Search</button>
+                <a href="/" style="margin-left:10px; text-decoration:none; color:#007BFF;">Reset</a>
+            </form>
+        </div>
+
+        <h3>Stored Sites</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Site Name</th>
+                <th>Site Link</th>
+                <th>Actions</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.site_name }}</td>
+                <td><a href="{{ row.site_link }}" target="_blank">{{ row.site_link }}</a></td>
+                <td>
+                    <a href="{{ url_for('update', site_id=row.id) }}" class="action-btn edit">✏ Edit</a>
+                    <a href="{{ url_for('delete', site_id=row.id) }}" class="action-btn delete" onclick="return confirm('Delete this record?')">🗑 Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
